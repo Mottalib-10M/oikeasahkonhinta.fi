@@ -8,8 +8,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'fi';
 ---
 <PageLayout title={`Yhteystiedot – ${SITE_NAMES[lang]}`} description="Ota yhteyttä Oikea sähkön hinta -palveluun: ilmoita muuttunut siirtohinta, väärä verokanta tai laskuvirhe. Vastaamme sähköpostiin ja korjaamme luvut päivämäärän kanssa." lang={lang} noindex={true} breadcrumbs={[{ label: 'Yhteystiedot' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Yhteystiedot</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Yhteystiedot</h1>
     <p>Kirjoita osoitteeseen <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Luemme kaikki laskentaa koskevat viestit.</p>
     <h2>Ilmoita virheestä</h2>
     <p>Onko verkkoyhtiösi muuttanut hinnastoaan tai eikö siirtomaksu vastaa laskuasi? Lähetä verkkoyhtiön nimi, siirtotuote, pääsulakkeen koko ja mieluiten linkki hinnastoon. Jos kyse on verosta, mainitse lähde. Korjaukset tehdään tietotiedostoon päivämäärän kanssa, ja ne näkyvät kaikilla sivuilla samaan aikaan.</p>

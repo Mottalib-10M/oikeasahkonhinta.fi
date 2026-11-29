@@ -43,7 +43,7 @@ const faqs = fi ? [
 ];
 ---
 <PageLayout title={title} description={description} lang={lang} faqs={faqs} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fi ? 'Etusivu' : 'Home', path: route('home', lang) }, { name: h1, path }]), faqSchema(faqs, lang)]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fi ? (
   <div class="prose prose-slate max-w-none">
     <h2>Kaava</h2>

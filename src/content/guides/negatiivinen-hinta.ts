@@ -49,7 +49,7 @@ export default defineGuide({
     },
     body: (h) => {
       const v = V(h);
-      const rajat = h.M.VERKOT.map((vk) => { const c = vk.tuotteet[0].energia.kaikki!; return [h.a(`siirto-${vk.id}`, vk.lyhyt), h.c(c), `${h.num(-((c + h.M.VERO_C + MARG) / (1 + h.M.ALV)) * 10, 0)} €/MWh`]; });
+      const rajat = h.M.VERKOT.filter((vk) => h.M.tuote(vk, 'yleis')).map((vk) => { const c = h.M.tuote(vk, 'yleis')!.energia.kaikki!; return [h.a(`siirto-${vk.id}`, vk.lyhyt), h.c(c), `${h.num(-((c + h.M.VERO_C + MARG) / (1 + h.M.ALV)) * 10, 0)} €/MWh`]; });
       return `<h2>Kuinka usein hinta on negatiivinen</h2>
 <p>Negatiiviset hinnat ovat Suomessa yleistyneet tuulivoiman lisääntyessä. Ne osuvat tavallisesti tuulisiin öihin, viikonloppuihin ja kevään tulva-aikaan, jolloin myös vesivoimaa on paljon. Arkistomme kattaa varttihinnat noin kahden kuukauden ajalta, ja se kasvaa joka päivä. ${v.negPaivat.length ? `Viimeisten ${h.num(v.n)} päivän aikana negatiivinen vartti esiintyi ${h.num(v.negPaivat.length)} päivänä.` : 'Viimeisten päivien aikana negatiivisia vartteja ei esiintynyt.'} Päivittäiset hinnat näet ${h.a('kuukausihinnat', 'kuukausihintojen sivulta')} ja pörssin omasta ${h.src('nordpool', 'hintapalvelusta')}.</p>
 <h2>Missä pörssihinnassa kokonaishinta on nolla</h2>
@@ -98,7 +98,7 @@ ${h.table(['Verkkoyhtiö', 'Yleissiirto', 'Kokonaishinta 0, kun pörssihinta on'
     },
     body: (h) => {
       const v = V(h);
-      const rajat = h.M.VERKOT.map((vk) => { const c = vk.tuotteet[0].energia.kaikki!; return [h.a(`siirto-${vk.id}`, vk.lyhyt), h.c(c), `${h.num(-((c + h.M.VERO_C + MARG) / (1 + h.M.ALV)) * 10, 0)} €/MWh`]; });
+      const rajat = h.M.VERKOT.filter((vk) => h.M.tuote(vk, 'yleis')).map((vk) => { const c = h.M.tuote(vk, 'yleis')!.energia.kaikki!; return [h.a(`siirto-${vk.id}`, vk.lyhyt), h.c(c), `${h.num(-((c + h.M.VERO_C + MARG) / (1 + h.M.ALV)) * 10, 0)} €/MWh`]; });
       return `<h2>How often the electricity price goes negative</h2>
 <p>Negative prices have become more common in Finland as wind power grows. They usually fall on windy nights, weekends and the spring flood season, when hydro output is high too. Our archive covers about two months of quarter-hour prices and grows daily. ${v.negPaivat.length ? `Over the last ${h.num(v.n)} days a negative quarter occurred on ${h.num(v.negPaivat.length)} days.` : 'No negative quarters occurred in recent days.'} Daily prices are on the ${h.a('kuukausihinnat', 'monthly prices page')} and the exchange’s own ${h.src('nordpool', 'price service')}.</p>
 <h2>At what spot price the all-in price hits zero</h2>

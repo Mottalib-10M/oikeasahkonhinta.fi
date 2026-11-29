@@ -44,7 +44,7 @@ export function ResultPanel({ lang, head, value, sub, rows, notes = [], bar, hyp
       <p className="text-sm font-medium text-navy-700">{head}</p>
       <p className="tabular-nums mt-1 text-4xl font-bold text-navy-900">{value}</p>
       {sub && <p className="tabular-nums mt-1 text-navy-700">{sub}</p>}
-      {bar && <div className="mt-4"><StackedBar segments={bar.segments} total={bar.total} ariaPrefix={bar.aria} /></div>}
+      {bar && <div className="mt-4"><StackedBar segments={bar.segments} total={bar.total} ariaPrefix={bar.aria} lang={lang} /></div>}
       <table className="mt-4 w-full text-sm"><tbody className="divide-y divide-navy-200">
         {rows.map((r, i) => <tr key={i} className={r.strong ? 'font-semibold' : ''}><td className={`py-1.5 pr-3 ${r.note ? 'text-navy-600' : 'text-navy-700'}`}>{r.label}</td><td className="tabular-nums py-1.5 text-right text-navy-900">{r.value}</td></tr>)}
       </tbody></table>

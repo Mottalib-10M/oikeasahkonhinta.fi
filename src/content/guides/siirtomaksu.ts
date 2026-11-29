@@ -4,7 +4,8 @@ import { jarjestys } from '../../lib/arvot';
 
 const V = (h: Helpers) => {
   const { M } = h;
-  const yleis = M.VERKOT.map((v) => v.tuotteet[0].energia.kaikki!);
+  // Réseaux sans yleissiirto modélisé (HSO) exclus de la fourchette (avant : « NaN c/kWh »).
+  const yleis = M.VERKOT.flatMap((v) => { const t = M.tuote(v, 'yleis'); return t ? [t.energia.kaikki!] : []; });
   const min = Math.min(...yleis), max = Math.max(...yleis);
   const o = jarjestys(5000, '3x25');
   const perus = M.VERKOT.map((v) => M.perusKk(v.tuotteet[0], '3x25'));
@@ -50,7 +51,7 @@ export default defineGuide({
 </ul>
 <p>Varo nimiä: esimerkiksi Savon Voiman aikasähkö on hinnoiteltu talviarkipäivän mukaan, ei päivän ja yön. Helenin ja Kuopion aikasiirrossa on lisäksi ${h.a('tehomaksu', 'tehomaksu')}.</p>
 <h2>Siirtomaksu laskurin verkoissa</h2>
-${h.table(['Verkkoyhtiö', 'Yleissiirto c/kWh', 'Perusmaksu 3 × 25 A', 'Siirto vuodessa, 5 000 kWh'], v.o.map((r) => [h.a(`siirto-${r.v.id}`, r.v.lyhyt), h.c(r.v.tuotteet[0].energia.kaikki!), h.eur(h.M.perusKk(r.v.tuotteet[0], '3x25')), h.eur(r.paras.e, 0)]), 'Hinnat sis. alv 25,5 %, ilman sähköveroa. Vuosikustannus edullisimmalla tuotteella.', ['l', 'r', 'r', 'r'])}
+${h.table(['Verkkoyhtiö', 'Yleissiirto c/kWh', 'Perusmaksu 3 × 25 A', 'Siirto vuodessa, 5 000 kWh'], v.o.map((r) => [h.a(`siirto-${r.v.id}`, r.v.lyhyt), (h.M.tuote(r.v, 'yleis') ? h.c(h.M.tuote(r.v, 'yleis')!.energia.kaikki!) : '–'), h.eur(h.M.perusKk(r.v.tuotteet[0], '3x25')), h.eur(r.paras.e, 0)]), 'Hinnat sis. alv 25,5 %, ilman sähköveroa. Vuosikustannus edullisimmalla tuotteella.', ['l', 'r', 'r', 'r'])}
 <p>Taulukko on järjestetty omakotitalon vuosikustannuksen mukaan. Huomaa, että pienin siirtomaksu ei aina tarkoita halvinta kokonaisuutta, koska perusmaksu voi olla suuri, ja päinvastoin.</p>
 <h2>Miten valitset oikean tuotteen</h2>
 <p>Valinta riippuu kulutuksen määrästä ja ajoittumisesta. Kerrostaloasunnossa yleissiirto on lähes aina halvin. Omakotitalossa ilman sähkölämmitystä yleissiirto on yleensä myös paras. Sähkölämmitteisessä talossa aika- tai kausisiirto alkaa kannattaa tietyn kulutuksen jälkeen, ja raja on sitä alempi, mitä suurempi osa kulutuksesta osuu yöhön tai muulle halvalle ajalle.</p>
@@ -97,7 +98,7 @@ ${h.table(['Verkkoyhtiö', 'Yleissiirto c/kWh', 'Perusmaksu 3 × 25 A', 'Siirto 
 </ul>
 <p>Watch the names: Savon Voima’s “aikasähkö”, for example, is priced by winter weekdays, not day and night. Helen’s and Kuopio’s time-of-day products also carry a ${h.a('tehomaksu', 'power fee')}.</p>
 <h2>Transfer fees in the calculator’s networks</h2>
-${h.table(['Operator', 'General transfer c/kWh', 'Basic fee 3 × 25 A', 'Transfer per year, 5,000 kWh'], v.o.map((r) => [h.a(`siirto-${r.v.id}`, r.v.lyhyt), h.c(r.v.tuotteet[0].energia.kaikki!), h.eur(h.M.perusKk(r.v.tuotteet[0], '3x25')), h.eur(r.paras.e, 0)]), 'Prices incl. 25.5% VAT, excluding electricity tax. Annual cost on the cheapest product.', ['l', 'r', 'r', 'r'])}
+${h.table(['Operator', 'General transfer c/kWh', 'Basic fee 3 × 25 A', 'Transfer per year, 5,000 kWh'], v.o.map((r) => [h.a(`siirto-${r.v.id}`, r.v.lyhyt), (h.M.tuote(r.v, 'yleis') ? h.c(h.M.tuote(r.v, 'yleis')!.energia.kaikki!) : '–'), h.eur(h.M.perusKk(r.v.tuotteet[0], '3x25')), h.eur(r.paras.e, 0)]), 'Prices incl. 25.5% VAT, excluding electricity tax. Annual cost on the cheapest product.', ['l', 'r', 'r', 'r'])}
 <p>The table is sorted by a house’s annual cost. Note that the lowest transfer fee does not always mean the cheapest total, since the basic fee may be large, and vice versa.</p>
 <h2>How to choose the right product</h2>
 <p>The choice depends on how much you use and when. In a flat general transfer is almost always cheapest, and usually also in a house without electric heating. In an electrically heated house time-of-day or seasonal transfer starts to pay beyond a certain consumption, and the threshold falls the more of your use lands at night or other cheap times.</p>
