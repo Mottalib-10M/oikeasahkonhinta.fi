@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import * as M from './index';
 
-const caruna = M.verkko('caruna')!, elenia = M.verkko('elenia')!, oulu = M.verkko('oulu')!, helen = M.verkko('helen')!;
+// Tarif de base (sans les périodes publiées à l'avance), pour que les cas restent valables après leur date.
+const pohja = (id: string) => M.VERKOT_KAIKKI.find((v) => v.id === id);
+const caruna = pohja('caruna')!, elenia = pohja('elenia')!, oulu = pohja('oulu')!, helen = pohja('helen')!;
 const utc = (s: string) => Date.parse(s);
 
 describe('verot', () => {
@@ -112,7 +114,7 @@ describe('jours fériés et plages propres à chaque réseau', () => {
     expect(M.pyhanNimi('2027-01-06')).toBe('loppiainen');
     expect(M.paasiainen(2027)).toEqual([3, 28]);
   });
-  const oulu = M.verkko('oulu')!, tampere = M.verkko('tampere')!;
+  const oulu = pohja('oulu')!, tampere = pohja('tampere')!;
   const loppiainen10 = utc('2026-01-06T08:00:00Z'); // mardi 6.1.2026, 10:00 à Helsinki
   it('Oulun Energia kausisähkö : talviarkipäivä « arkipäivisin » → loppiainen au tarif muu (1,95), mercredi 7.1. au tarif talvi (2,91)', () => {
     const k = M.tuote(oulu, 'kausi')!;
@@ -140,11 +142,27 @@ describe('jours fériés et plages propres à chaque réseau', () => {
     expect(M.siirtoC(tu, utc('2026-11-09T08:00:00Z'))).toBe(1); // novembre hors saison
   });
   it('Lahti : en maison (3 × 25 A) seuls les produits teho sont proposés ; en appartement les quatre', () => {
-    const l = M.verkko('lahti')!;
+    const l = pohja('lahti')!;
     expect(M.tuotteetSulakkeelle(l, '3x25').map((t) => t.nimi)).toEqual(['Yleissiirto teho', 'Yösiirto teho']);
     expect(M.tuotteetSulakkeelle(l, 'kt')).toHaveLength(4);
     const t = M.tuotteetSulakkeelle(l, '3x25')[0];
     expect(M.verkkoVuosi(t, '3x25', 5000, 'tasainen', Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}`), 5)).toBeCloseTo(5000 * 2.95 / 100 + 7.22 * 12 + 1 * 5 * 12, 6);
+  });
+});
+
+describe('périodes de tarif (jaksot)', () => {
+  it('Elenia : tarif temporaire du 1.1 au 30.4.2027, puis retour au tarif normal', () => {
+    const e = pohja('elenia')!;
+    expect(M.tuote(M.verkkoPaivalle(e, '2026-12-31'), 'yleis')!.energia.kaikki).toBe(5.89);
+    expect(M.tuote(M.verkkoPaivalle(e, '2027-01-01'), 'yleis')!.energia.kaikki).toBe(0.29);
+    expect(M.perusKk(M.tuote(M.verkkoPaivalle(e, '2027-04-30'), 'yleis')!, '3x25')).toBe(1.13);
+    expect(M.tuote(M.verkkoPaivalle(e, '2027-05-01'), 'yleis')!.energia.kaikki).toBe(5.89);
+    expect(M.verkkoPaivalle(e, '2027-01-01').voimassa).toBe('2027-01-01');
+  });
+  it('Lahti 2027 : produits sans tehomaksu pour les maisons (kohde ok)', () => {
+    const l = M.verkkoPaivalle(pohja('lahti')!, '2027-01-01');
+    expect(M.tuotteetSulakkeelle(l, '3x25').map((t) => t.nimi)).toEqual(['Yleissiirto omakotitalo', 'Yösiirto omakotitalo', 'Yleissiirto teho', 'Yösiirto teho']);
+    expect(M.tuotteetSulakkeelle(l, 'kt').map((t) => t.nimi)).toEqual(['Yleissiirto', 'Yösiirto', 'Yleissiirto teho', 'Yösiirto teho']);
   });
 });
 
@@ -153,7 +171,7 @@ describe('données réseau', () => {
     for (const v of M.VERKOT) { expect(v.lahde).toMatch(/^https:\/\//); expect(v.haettu).toMatch(/^\d{4}-\d{2}-\d{2}$/); expect(v.tuotteet.length).toBeGreaterThan(0); }
   });
   it('chaque produit aika / kausi porte sa plage horaire citée', () => {
-    for (const v of M.VERKOT) for (const t of v.tuotteet) if (t.tyyppi !== 'yleis') expect(t.ajat?.lainaus?.length ?? 0).toBeGreaterThan(11);
+    for (const v of M.VERKOT_KAIKKI) for (const t of [...v.tuotteet, ...(v.jaksot ?? []).flatMap((j) => j.tuotteet)]) if (t.tyyppi !== 'yleis') expect(t.ajat?.lainaus?.length ?? 0).toBeGreaterThan(11);
   });
   it(`une page réseau seulement pour ≥ ${M.SIVU_KYNNYS} clients publiés`, () => {
     for (const v of M.VERKOT.filter((x) => x.sivu)) expect(v.asiakkaat?.maara ?? 0).toBeGreaterThanOrEqual(M.SIVU_KYNNYS);

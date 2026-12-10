@@ -14,7 +14,7 @@
   "aiempi_huoltovarmuus_c": 0.013,
   "aiempi_voimassa": "2026-03-31",
   "datakeskukset_I_alkaen": "2026-07-01",
-  "tarkistettu_2027": "2026-11-22"
+  "tarkistettu_2027": "2026-12-11"
  },
  "markkina": {
   "vartti_alkaen": "2025-10-01",
@@ -183,10 +183,31 @@
    }
   },
   "elenia": {
-   "url": "https://www.elenia.fi/files/3368404e95e6e87870c3efd831994c0a6bf8b693/elenia-pienasiakkaat-hinnasto-4-2026-www-a4-fi-v2.pdf",
+   "url": "https://www.elenia.fi/files/9d4c2b394a2847b4cccc7e8604ddd9a6aff5758a/pienasiakkaat-hinnasto-2026.pdf",
    "label": {
-    "fi": "Elenia: verkkopalveluhinnasto, pienasiakkaat 1.4.2026",
-    "en": "Elenia: network service price list for small customers, 1 Apr 2026"
+    "fi": "Elenia: verkkopalveluhinnasto, pienasiakkaat 1.12.2026",
+    "en": "Elenia: network service price list for small customers, 1 Dec 2026"
+   }
+  },
+  "elenia2027": {
+   "url": "https://www.elenia.fi/files/1735c318db4d6a6aea52877abf1b1ca99ccdfe69/elenia-pienasiakkaat-hinnasto-2027-fi.pdf",
+   "label": {
+    "fi": "Elenia: määräaikainen verkkopalveluhinnasto, pienasiakkaat 1.1.–30.4.2027",
+    "en": "Elenia: temporary network service price list for small customers, 1 Jan–30 Apr 2027"
+   }
+  },
+  "oulu2027": {
+   "url": "https://www.oulunenergia.fi/globalassets/tiedostot/sahkoverkot---oulu/oes_verkkopalveluhinnasto_01012027_alkaen.pdf",
+   "label": {
+    "fi": "Oulun Energia Sähköverkko: verkkopalveluhinnasto 1.1.2027 alkaen",
+    "en": "Oulun Energia Sähköverkko: network service price list from 1 Jan 2027"
+   }
+  },
+  "ksoy2027": {
+   "url": "https://www.ksoy.fi/wp-content/uploads/2026/11/Pienasiakkaat_hinnasto_tammik27_SUO.pdf",
+   "label": {
+    "fi": "Kymenlaakson Sähköverkko: verkkopalveluhinnasto, pienasiakkaat 1.1.2027",
+    "en": "Kymenlaakson Sähköverkko: small-customer price list 1 Jan 2027"
    }
   },
   "helen": {
@@ -241,8 +262,8 @@
   "lahti": {
    "url": "https://www.lahtienergia.fi/lahti-energia-sahkoverkko/sahkoverkon-hinnastot/sahkon-verkkopalvelumaksut/",
    "label": {
-    "fi": "Lahti Energia: sähkön verkkopalvelumaksut 1.1.2026",
-    "en": "Lahti Energia: electricity network service fees 1 Jan 2026"
+    "fi": "Lahti Energia: sähkön verkkopalvelumaksut 1.1.2026 ja 1.1.2027",
+    "en": "Lahti Energia: electricity network service fees 1 Jan 2026 and 1 Jan 2027"
    }
   },
   "savon-voima": {
@@ -269,8 +290,8 @@
   "veroMuutokset2027": {
    "url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
    "label": {
-    "fi": "Verohallinto: valmisteverotuksen muutoksia 1.1.2027 (päivitetty 26.10.2026)",
-    "en": "Finnish Tax Administration: excise tax changes from 1 January 2027 (updated 26 October 2026)"
+    "fi": "Verohallinto: valmisteverotuksen muutoksia 1.1.2027 (päivitetty 1.12.2026)",
+    "en": "Finnish Tax Administration: excise tax changes from 1 January 2027 (updated 1 December 2026)"
    }
   },
   "vmBudjetti2027": {

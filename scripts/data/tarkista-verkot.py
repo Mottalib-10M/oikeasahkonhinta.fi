@@ -63,7 +63,11 @@ def rakenne(v):
         if not v.get(k): e.append(f'champ {k} manquant')
     if v.get('haettu') and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v['haettu']): e.append('haettu au format AAAA-MM-JJ')
     if v.get('voimassa') and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v['voimassa']): e.append('voimassa au format AAAA-MM-JJ')
-    for t in v.get('tuotteet', []):
+    for j in v.get('jaksot', []):
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', j.get('alkaen', '')): e.append('jakso : alkaen au format AAAA-MM-JJ')
+        if j.get('paattyy') and not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', j['paattyy']) and j['paattyy'] >= j.get('alkaen', '')): e.append('jakso : paattyy invalide')
+        if not j.get('lahde') or not j.get('tuotteet'): e.append(f"jakso {j.get('alkaen')} : lahde ou tuotteet manquant")
+    for t in v.get('tuotteet', []) + [t for j in v.get('jaksot', []) for t in j.get('tuotteet', [])]:
         ty = t.get('tyyppi')
         if ty not in TYYPIT: e.append(f"{t.get('nimi')}: tyyppi {ty}"); continue
         if set(t['energia']) != TYYPIT[ty]: e.append(f"{t['nimi']}: energia {sorted(t['energia'])} ≠ {sorted(TYYPIT[ty])}")
@@ -96,24 +100,27 @@ def main():
         miss = rakenne(v)
         if v['id'] in seen: miss.append('id en double')
         seen.add(v['id'])
-        txt = text_of(v['lahde'])
-        flat = re.sub(r'\s+', ' ', txt).replace(' ', ' ')
-        nflat = norm(txt)
-        for t in v['tuotteet']:
-            vals = list((t.get('perus') or {}).values()) + list((t.get('perusVuosi') or {}).values()) + list(t['energia'].values())
-            if t.get('teho'): vals.append(t['teho']['eurKwKk'])
-            for x in vals:
-                if not found(x, flat): miss.append(f"{t['nimi']}: {x}")
-            a = t.get('ajat')
-            if a and a.get('lainaus'):
-                src = norm(text_of(a['lahde'])) if a.get('lahde') else nflat
-                if norm(a['lainaus']) not in src: miss.append(f"{t['nimi']}: plage horaire « {a['lainaus'][:60]} » introuvable")
+        # Tarif de base contre `lahde`, puis chaque période publiée (jaksot) contre sa propre source.
+        for lahde, tuotteet in [(v['lahde'], v['tuotteet'])] + [(j['lahde'], j['tuotteet']) for j in v.get('jaksot', [])]:
+            txt = text_of(lahde)
+            flat = re.sub(r'\s+', ' ', txt).replace(' ', ' ')
+            nflat = norm(txt)
+            if len(flat) < 200: miss.append(f'source illisible ou vide : {lahde}')
+            for t in tuotteet:
+                vals = list((t.get('perus') or {}).values()) + list((t.get('perusVuosi') or {}).values()) + list(t['energia'].values())
+                if t.get('teho'): vals.append(t['teho']['eurKwKk'])
+                for x in vals:
+                    if not found(x, flat): miss.append(f"{t['nimi']}: {x}")
+                a = t.get('ajat')
+                if a and a.get('lainaus'):
+                    src = norm(text_of(a['lahde'])) if a.get('lahde') else nflat
+                    if norm(a['lainaus']) not in src: miss.append(f"{t['nimi']}: plage horaire « {a['lainaus'][:60]} » introuvable")
         a = v.get('asiakkaat')
         if a and a.get('lahde') and a.get('lainaus'):
             if norm(a['lainaus']) not in norm(text_of(a['lahde'])): miss.append(f"asiakkaat « {a['lainaus'][:60]} » introuvable")
             elif not found(a['maara'] // a.get('yksikko', 1), a['lainaus'] if a.get('yksikko', 1) > 1 else re.sub(r'(?<=\d)[   .](?=\d{3}\b)', '', a['lainaus'])): miss.append(f"asiakkaat {a['maara']} absent de la citation")
         state = 'OK ' if not miss else 'ÉCART'
-        print(f"{state} {v['nimi']:<40} {len(flat):>7} car. {v['lahde']}")
+        print(f"{state} {v['nimi']:<40} {v['lahde']}" + ''.join(f"\n      + {j['alkaen']} {j['lahde']}" for j in v.get('jaksot', [])))
         for m in miss: print('      manque', m)
         bad += bool(miss)
     print(f"\n{len(verkot)} réseaux, {bad} à relire")

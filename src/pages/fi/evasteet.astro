@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, GA4_ID, sivuPvm, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { displayDate } from '../../lib/format';
 const lang = 'fi';
@@ -21,6 +21,6 @@ const lang = 'fi';
     <p>Estä tai poista evästeet selaimen asetuksista tai asenna <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analyticsin käytöstä poistava selainlaajennus</a>. Sivusto ja laskurit toimivat samoin.</p>
     <h2>Microsoft Clarity ilman evästeitä</h2><p>Sivujen toimivuuden tarkistamiseen voidaan käyttää Microsoft Clarityä evästeettömässä tilassa ja sivun sisältö peitettynä. Sen voi estää estämällä clarity.ms-osoitteen.</p>
     <h2>Upotettu laskuri</h2><p>Muille sivustoille upotettu laskuri ei aseta evästeitä eikä lataa Google Analyticsia. Lisää <a href={route('privacy', lang)}>tietosuojaselosteessa</a>.</p>
-    <p>Kysymykset: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Päivitetty {displayDate(LAST_UPDATED, 'fi-FI')}.</p>
+    <p>Kysymykset: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Päivitetty {displayDate(sivuPvm('cookies'), 'fi-FI')}.</p>
   </div>
 </PageLayout>

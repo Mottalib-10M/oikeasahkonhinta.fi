@@ -10,7 +10,7 @@ import { SPOT } from '../lib/spot-data';
 import { MARG, SOP_N, KIINTEA_OLETUS, TK_KK } from '../lib/arvot';
 import { formatNumber, displayDate } from '../lib/format';
 import { breadcrumbSchema, webPageSchema, faqSchema } from '../lib/seo';
-import { CONTACT_EMAIL } from '../data/site-config';
+import { CONTACT_EMAIL, sivuPvm } from '../data/site-config';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const fi = lang === 'fi';
@@ -42,7 +42,7 @@ const faqs = fi ? [
   { q: 'What happens if the day’s prices cannot be fetched?', a: 'The calculator shows an average-price estimate and says so in amber. The estimate is the quarter-by-quarter average of actual prices for the same month and type of day, or, until there are enough of those, the official monthly average plus the daily profile. Real prices replace the estimate automatically.' },
 ];
 ---
-<PageLayout title={title} description={description} lang={lang} faqs={faqs} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fi ? 'Etusivu' : 'Home', path: route('home', lang) }, { name: h1, path }]), faqSchema(faqs, lang)]} breadcrumbs={[{ label: h1 }]}>
+<PageLayout title={title} description={description} lang={lang} faqs={faqs} jsonLd={[webPageSchema({ name: h1, description, path, lang, pvm: sivuPvm('method') }), breadcrumbSchema([{ name: fi ? 'Etusivu' : 'Home', path: route('home', lang) }, { name: h1, path }]), faqSchema(faqs, lang)]} breadcrumbs={[{ label: h1 }]}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fi ? (
   <div class="prose prose-slate max-w-none">

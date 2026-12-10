@@ -1,0 +1,39 @@
+name: Tarkista verkkoyhtiöiden hinnastot
+
+# Chaque lundi : compare chaque prix de src/data/verkot-2026.json (tarif de base et périodes publiées)
+# à la source officielle enregistrée. Un écart ouvre (ou complète) une issue ; le déploiement n'est jamais bloqué.
+# Limite : un nouveau tarif publié à une AUTRE adresse n'est pas vu ; relire les réseaux à chaque échéance (echeances.json).
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf
+      - name: Vertailu lähteisiin
+        id: t
+        run: |
+          set +e
+          python3 scripts/data/tarkista-verkot.py > tulos.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat tulos.txt
+      - name: Issue jos poikkeamia
+        if: steps.t.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Résultat de scripts/data/tarkista-verkot.py du $(date -u +%F) :"; echo; echo '```'; grep -E 'ÉCART|manque|réseaux' tulos.txt; echo '```'; } > body.md
+          n=$(gh issue list --state open --label tarkista-verkot --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md
+          else gh label create tarkista-verkot --force >/dev/null; gh issue create --title "Tarifs de réseau à relire" --label tarkista-verkot --body-file body.md; fi

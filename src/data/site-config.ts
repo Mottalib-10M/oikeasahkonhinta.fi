@@ -12,6 +12,9 @@ export const SITE_FOUNDED = '2026';
 /** Date de mise à jour = jour des prix publiés (le site est reconstruit chaque jour par l'Action). */
 import spotNyt from './spot-nyt.json';
 export const LAST_UPDATED: string = spotNyt.tanaan;
+/** Pages fixes (méthode, à propos, légales) : date du dernier commit de leurs fichiers (scripts/date-maj.mjs, MASTERFACTORY IV.8.2). */
+import dateMaj from './date-maj.json';
+export const sivuPvm = (id?: string): string => (id && (dateMaj.sivut as Record<string, string>)[id]) || LAST_UPDATED;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fi": "Radif Partners", "en": "Radif Partners"};
 export const AUTHOR_DESC: Record<string, string> = {"fi": "Radif Partners laskee pörssisähkön todellisen hinnan Suomessa: Suomen tarjousalueen vartti- ja tuntihinnat, paikallisen verkkoyhtiön siirtomaksu ja perusmaksu verkkoyhtiöiden omista hinnastoista, sähkövero ja huoltovarmuusmaksu Verohallinnon verotaulukosta sekä arvonlisävero 25,5 %. Hinnat päivittyvät joka päivä automaattisesti.", "en": "Radif Partners computes the real price of exchange electricity in Finland: quarter-hour and hourly prices for the Finnish bidding zone, the local network operator's transfer and basic fees taken from each operator's own price list, the electricity tax and security-of-supply fee from the Finnish Tax Administration's table, and 25.5% VAT. Prices refresh automatically every day."};

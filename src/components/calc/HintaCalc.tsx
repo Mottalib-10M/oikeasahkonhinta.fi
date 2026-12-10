@@ -20,7 +20,7 @@ export default function HintaCalc({ lang, methodHref, verkko = 'helen', tuote = 
   const [v, set] = useParams({ ...oletusVal(verkko, tuote, sulake), paiva, kesto: 2 });
   const { data, tanaan, nyt } = useSpot();
   const s = usePaiva(data, tanaan, v.paiva);
-  const { tuote: tu } = valittuTuote(v);
+  const { tuote: tu } = valittuTuote(v, s.pvm);
   const sop = sopimus(v);
   const r = useMemo(() => {
     const q = vartit(s, tu, sop);

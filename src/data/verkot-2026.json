@@ -1,6 +1,6 @@
 {
  "retrieved_at": "2026-10-16",
- "note": "Hinnat sis. alv 25,5 %, sellaisina kuin verkkoyhtiö ne julkaisee omassa hinnastossaan. Sähkövero lisätään erikseen (params-2026.json). perus = perusmaksu €/kk pääsulakkeen mukaan; perusVuosi = yhtiö ilmoittaa perusmaksun €/vuosi. Ajat Suomen aikaa. ajat = plages horaires copiées du hinnasto (lainaus), pyhat = traitement des jours fériés selon la source (null : non précisé). kohde \"kt\" = produit réservé aux logements collectifs (rivi-/pari-/kerrostalo).",
+ "note": "Hinnat sis. alv 25,5 %, sellaisina kuin verkkoyhtiö ne julkaisee omassa hinnastossaan. Sähkövero lisätään erikseen (params-2026.json). perus = perusmaksu €/kk pääsulakkeen mukaan; perusVuosi = yhtiö ilmoittaa perusmaksun €/vuosi. Ajat Suomen aikaa. ajat = plages horaires copiées du hinnasto (lainaus), pyhat = traitement des jours fériés selon la source (null : non précisé). kohde \"kt\" = produit réservé aux logements collectifs (rivi-/pari-/kerrostalo), \"ok\" = aux maisons. jaksot = tarifs déjà publiés pour une période à venir ou temporaire (alkaen → paattyy inclus), appliqués par le moteur à la date calculée.",
  "verkot": [
   {
    "id": "caruna",
@@ -183,14 +183,15 @@
   },
   {
    "id": "elenia",
+   "jaksot": [{"alkaen": "2027-01-01", "paattyy": "2027-04-30", "maaraaikainen": true, "lahde": "https://www.elenia.fi/files/1735c318db4d6a6aea52877abf1b1ca99ccdfe69/elenia-pienasiakkaat-hinnasto-2027-fi.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 0.64, "3x25": 1.13, "3x35": 1.96}, "energia": {"kaikki": 0.29}}, {"tyyppi": "aika", "nimi": "Yösiirto", "perus": {"3x25": 1.97, "3x35": 3.3}, "energia": {"paiva": 0.23, "yo": 0.14}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "Siirto päivä (klo 07-22)"}}, {"tyyppi": "kausi", "nimi": "Vuodenaikasiirto", "perus": {"3x25": 2.35, "3x35": 4.29}, "energia": {"talvipaiva": 0.28, "muu": 0.14}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "Siirto talviarki (1.11.-31.3. ma-la klo 07-22)"}}]}],
    "nimi": "Elenia Verkko Oyj",
    "lyhyt": "Elenia",
    "alue": {
     "fi": "Pirkanmaa, Kanta- ja Päijät-Häme, Keski-Suomi, Pohjois-Pohjanmaa, Kainuu ja Lappi",
     "en": "Pirkanmaa, Kanta- and Päijät-Häme, Central Finland, Northern Ostrobothnia, Kainuu and Lapland"
    },
-   "voimassa": "2026-04-01",
-   "lahde": "https://www.elenia.fi/files/3368404e95e6e87870c3efd831994c0a6bf8b693/elenia-pienasiakkaat-hinnasto-4-2026-www-a4-fi-v2.pdf",
+   "voimassa": "2026-12-01",
+   "lahde": "https://www.elenia.fi/files/9d4c2b394a2847b4cccc7e8604ddd9a6aff5758a/pienasiakkaat-hinnasto-2026.pdf",
    "ev": [
     "Elenia Verkko Oyj",
     "Elenia Oy"
@@ -258,7 +259,7 @@
      }
     }
    ],
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-11",
    "asiakkaat": {
     "maara": 443200,
     "vuosi": 2025,
@@ -417,6 +418,7 @@
   },
   {
    "id": "oulu",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.oulunenergia.fi/globalassets/tiedostot/sahkoverkot---oulu/oes_verkkopalveluhinnasto_01012027_alkaen.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissähkö", "energia": {"kaikki": 3.31}, "perus": {"kt": 6.69, "3x25": 7.83, "3x35": 7.83}}, {"tyyppi": "aika", "nimi": "Aikasähkö", "energia": {"paiva": 2.8, "yo": 1.71}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/", "lainaus": "siirrolla on kaksi hintaa: päiväenergia klo 7-22 ja edullisempi yöenergia klo 22-7"}, "perus": {"3x25": 22.77, "3x35": 29.12}}, {"tyyppi": "kausi", "nimi": "Kausisähkö", "energia": {"talvipaiva": 3.04, "muu": 2.03}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": "muu", "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/", "lainaus": "talviarkipäivä 1.11.-31.3. klo 7-22 arkipäivisin mukaan luettuna lauantait ja aattopäivät"}, "perus": {"3x25": 29.12, "3x35": 39.73}}]}],
    "nimi": "Oulun Energia Sähköverkko Oy",
    "lyhyt": "Oulun Energia",
    "alue": {
@@ -494,7 +496,7 @@
      }
     }
    ],
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-11",
    "huom": {
     "fi": "Aika- ja kausisähkön aikajaot on julkaistu Oulun Energian verkkopalveluhinnastosivulla. Kausisähkön talviarkipäivä koskee arkipäiviä ja lauantaita, joten arkipyhät lasketaan muuksi ajaksi.",
     "en": "The time bands of the time-of-day and seasonal products are published on Oulun Energia’s price list page. The seasonal winter-weekday rate covers working days and Saturdays, so public holidays count as other time."
@@ -509,6 +511,7 @@
   },
   {
    "id": "ksoy",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.ksoy.fi/wp-content/uploads/2026/11/Pienasiakkaat_hinnasto_tammik27_SUO.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 16.55, "3x25": 24.87, "3x35": 51.1}, "energia": {"kaikki": 2.964}}, {"tyyppi": "aika", "nimi": "Yösiirto", "perus": {"kt": 33.21, "3x25": 49.6, "3x35": 80.47}, "energia": {"paiva": 2.939, "yo": 1.008}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "Päiväsähköaika klo 07–22, yösähköaika klo 22–07"}}, {"tyyppi": "kausi", "nimi": "Vuodenaikasiirto", "perus": {"kt": 33.21, "3x25": 49.6, "3x35": 80.47}, "energia": {"talvipaiva": 4.084, "muu": 1.315}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "Talviarkipäivä 1.11.–31.3. ma-la klo 07–22"}}]}],
    "nimi": "Kymenlaakson Sähköverkko Oy",
    "lyhyt": "Kymenlaakson Sähköverkko",
    "alue": {
@@ -585,7 +588,7 @@
      }
     }
    ],
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-11",
    "asiakkaat": {
     "maara": 103541,
     "vuosi": 2025,
@@ -830,6 +833,7 @@
   },
   {
    "id": "lahti",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.lahtienergia.fi/lahti-energia-sahkoverkko/sahkoverkon-hinnastot/sahkon-verkkopalvelumaksut/", "huom": {"fi": "Lahti Energia Sähköverkon hinnaston mukaan 1.1.2027 alkaen yleis- ja yösiirtotuotteet ovat valittavissa, kun sulakekoko on enintään 3 × 63 A, myös omakotitalossa. Kerros- ja rivitalojen hinnat koskevat liittymiä, joissa on vähintään kolme käyttöpaikkaa. Yösiirto edellyttää 3-vaiheliittymän.", "en": "Under Lahti Energia Sähköverkko’s price list, from 1 January 2027 the general and night transfer products can be chosen with a main fuse of up to 3 × 63 A, houses included. The flat and terraced-house prices apply to connections with at least three metering points. Night transfer requires a three-phase connection."}, "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "kohde": "kt", "perus": {"kt": 7.18}, "energia": {"kaikki": 3.95}}, {"tyyppi": "yleis", "nimi": "Yleissiirto omakotitalo", "kohde": "ok", "perus": {"3x25": 20.08, "3x35": 25.23}, "energia": {"kaikki": 3.95}}, {"tyyppi": "aika", "nimi": "Yösiirto", "kohde": "kt", "perus": {"kt": 14.43}, "energia": {"paiva": 4.66, "yo": 2.0}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "siirtomaksu päivällä klo 7–22 4,66"}}, {"tyyppi": "aika", "nimi": "Yösiirto omakotitalo", "kohde": "ok", "perus": {"3x25": 25.73, "3x35": 30.87}, "energia": {"paiva": 4.66, "yo": 2.0}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "siirtomaksu päivällä klo 7–22 4,66"}}, {"tyyppi": "yleis", "nimi": "Yleissiirto teho", "perus": {"kt": 7.97, "1x25": 7.97, "3x25": 7.97, "3x35": 7.97}, "energia": {"kaikki": 3.11}, "teho": {"eurKwKk": 1.13, "fi": "edellisen 12 kuukauden aikana mitattu suurin tunnin keskiteho", "en": "highest hourly average power measured over the previous 12 months"}}, {"tyyppi": "aika", "nimi": "Yösiirto teho", "perus": {"kt": 14.43, "1x25": 14.43, "3x25": 14.43, "3x35": 14.43}, "energia": {"paiva": 3.6, "yo": 1.48}, "teho": {"eurKwKk": 1.13, "fi": "edellisen 12 kuukauden aikana mitattu suurin tunnin keskiteho", "en": "highest hourly average power measured over the previous 12 months"}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "siirtomaksu päivällä klo 7–22 3,60"}}]}],
    "nimi": "Lahti Energia Sähköverkko",
    "lyhyt": "Lahti Energia",
    "alue": {
@@ -922,7 +926,7 @@
      }
     }
    ],
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-11",
    "huom": {
     "fi": "Lahti Energia Sähköverkon mukaan tehomaksu on käytössä kaikilla liittymillä, joissa on yksi käyttöpaikka, mutta ei rivitalo-, paritalo- tai kerrostaloasunnoissa. Omakotitalossa laskuri käyttää siksi teho-tuotteita; kerrostalossa myös tehomaksuttomat.",
     "en": "According to Lahti Energia Sähköverkko, the power fee applies to every connection with a single metering point, but not to terraced, semi-detached or apartment homes. For a house the calculator therefore uses the power-fee products; for a flat the products without one are available too."
@@ -5779,6 +5783,7 @@
   },
   {
    "id": "outokumpu",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://outokummunenergia.fi/wp-content/uploads/2026/12/Verkkopalveluhinnasto-20270101.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissähkön siirto", "perus": {"kt": 25.45, "1x25": 43.88, "3x25": 43.88, "3x35": 73.44}, "energia": {"kaikki": 5.07}}, {"tyyppi": "aika", "nimi": "Aikasähkön siirto", "perus": {"3x25": 65.55, "3x35": 103.09}, "energia": {"paiva": 5.11, "yo": 2.34}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "Päiväenergia, voimassa ma–su klo 7–22"}}, {"tyyppi": "kausi", "nimi": "Kausisähkön siirto", "perus": {"3x25": 65.55, "3x35": 103.09}, "energia": {"talvipaiva": 7.4, "muu": 2.37}, "ajat": {"tunnit": [7, 22], "paivat": "ma-la", "pyhat": null, "lainaus": "Talvipäivän energia, voimassa ma–la 1.11.–31.3. klo 7–22", "kuukaudet": [11, 12, 1, 2, 3]}}]}],
    "nimi": "Okun Energia Oy",
    "lyhyt": "Outokummun Energia",
    "alue": {
@@ -5786,8 +5791,8 @@
     "en": "Outokumpu"
    },
    "voimassa": "2026-01-01",
-   "lahde": "https://outokummunenergia.fi/wp-content/uploads/2026/07/Verkkopalveluhinnasto-20260701_BESS.pdf",
-   "haettu": "2026-10-16",
+   "lahde": "https://outokummunenergia.fi/wp-content/uploads/2026/10/Verkkopalveluhinnasto-20260701_BESS.pdf",
+   "haettu": "2026-12-11",
    "ev": [
     "Outokummun Energia Oy"
    ],

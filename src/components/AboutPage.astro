@@ -5,7 +5,7 @@ import LegalIdentity from './LegalIdentity.astro';
 import { route, type Locale } from '../i18n/routes';
 import { VERKOT } from '../lib/engine/index';
 import { breadcrumbSchema, profilePageSchema } from '../lib/seo';
-import { CONTACT_EMAIL } from '../data/site-config';
+import { CONTACT_EMAIL, sivuPvm } from '../data/site-config';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const fi = lang === 'fi';
@@ -15,7 +15,7 @@ const description = fi ? 'Tietoa palvelusta 2026: julkaisija Radif Partners, mik
 const h1 = fi ? 'Tietoa Oikea sähkön hinta -palvelusta' : 'About Oikea sähkön hinta';
 const path = route('about', lang);
 ---
-<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: fi ? 'Etusivu' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang, pvm: sivuPvm('about') }), breadcrumbSchema([{ name: fi ? 'Etusivu' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fi ? (
   <div class="prose prose-slate max-w-none">

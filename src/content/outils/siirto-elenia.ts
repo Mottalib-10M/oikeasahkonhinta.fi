@@ -2,6 +2,27 @@ import { defineGuide } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 import { verkkoTiedot, vuosiTaulukko, hintaTaulukko } from '../../lib/verkkotiedot';
 
+/** Tarif temporaire Elenia 1.1.–30.4.2027 (verkot-2026.json, jaksot) comparé au tarif normal ; le temps du verbe suit la date du build. */
+const alennus = (h: Helpers) => {
+  const e = h.M.VERKOT_KAIKKI.find((x) => x.id === 'elenia')!;
+  const j = e.jaksot!.find((x) => x.maaraaikainen)!;
+  const n = e.tuotteet, m = j.tuotteet;
+  const vaihe = h.S.tanaan < j.alkaen ? 'tuleva' : h.S.tanaan <= j.paattyy! ? 'voimassa' : 'paattynyt';
+  return { j, n, m, vaihe, pros: Math.round((1 - m[0].energia.kaikki! / n[0].energia.kaikki!) * 100) };
+};
+const alennusFi = (h: Helpers) => {
+  const { j, n, m, vaihe, pros } = alennus(h);
+  const verbi = { tuleva: 'ovat', voimassa: 'ovat', paattynyt: 'olivat' }[vaihe];
+  return `<h2>Elenian määräaikainen hinnanalennus 1.1.–30.4.2027</h2>
+<p>Elenia on julkaissut ${h.src('elenia2027', 'määräaikaisen verkkopalveluhinnaston')}, jonka mukaan siirto- ja perusmaksut ${verbi} ${h.date(j.alkaen)}–${h.date(j.paattyy!)} noin ${pros} prosenttia normaalihintoja pienemmät. Yleissiirron siirtomaksu on silloin ${h.c(m[0].energia.kaikki!)} normaalin ${h.c(n[0].energia.kaikki!)} sijaan, ja 3 × 25 ampeerin perusmaksu ${h.eur(h.M.perusKk(m[0], '3x25'))} kuukaudessa normaalin ${h.eur(h.M.perusKk(n[0], '3x25'))} sijaan. Yösiirrossa päivän siirto on ${h.c(m[1].energia.paiva!)} ja yön ${h.c(m[1].energia.yo!)}, vuodenaikasiirrossa talviarkipäivän ${h.c(m[2].energia.talvipaiva!)} ja muun ajan ${h.c(m[2].energia.muu!)}. Sähkövero ei muutu, vaan se laskutetaan täysimääräisenä. ${vaihe === 'paattynyt' ? 'Toukokuun 2027 alusta Elenia palasi normaalihintoihin, jotka näkyvät yllä.' : vaihe === 'voimassa' ? 'Yllä olevat taulukot ja laskuri käyttävät jo määräaikaisia hintoja; toukokuun 2027 alusta hinnat palaavat normaaleiksi.' : 'Laskuri ja tämän sivun taulukot ottavat määräaikaiset hinnat käyttöön 1.1.2027, ja toukokuun 2027 alusta hinnat palaavat normaaleiksi.'}</p>`;
+};
+const alennusEn = (h: Helpers) => {
+  const { j, n, m, vaihe, pros } = alennus(h);
+  const verbi = vaihe === 'paattynyt' ? 'were' : 'are';
+  return `<h2>Elenia’s temporary price cut, 1 January to 30 April 2027</h2>
+<p>Elenia has published a ${h.src('elenia2027', 'temporary network price list')} under which transfer and basic fees ${verbi} about ${pros}% below normal from ${h.date(j.alkaen)} to ${h.date(j.paattyy!)}. General transfer then costs ${h.c(m[0].energia.kaikki!)} instead of ${h.c(n[0].energia.kaikki!)}, and the 3 × 25 A basic fee ${h.eur(h.M.perusKk(m[0], '3x25'))} a month instead of ${h.eur(h.M.perusKk(n[0], '3x25'))}. Night transfer costs ${h.c(m[1].energia.paiva!)} by day and ${h.c(m[1].energia.yo!)} at night; seasonal transfer ${h.c(m[2].energia.talvipaiva!)} on winter weekdays and ${h.c(m[2].energia.muu!)} at other times. Electricity tax is unchanged and billed in full. ${vaihe === 'paattynyt' ? 'From May 2027 Elenia returned to its normal prices, shown above.' : vaihe === 'voimassa' ? 'The tables above and the calculator already use the temporary prices; normal prices return from May 2027.' : 'The calculator and the tables on this page switch to the temporary prices on 1 January 2027, and normal prices return from May 2027.'}</p>`;
+};
+
 const V = (h: Helpers) => {
   const t = verkkoTiedot('elenia'); const y = t.yleis, a = t.aika!, k = t.kausi!;
   return { t, y, a, k, kt: h.M.perusKk(y, 'kt'), p25: h.M.perusKk(y, '3x25'), p35: h.M.perusKk(y, '3x35'), a25: h.M.perusKk(a, '3x25'), k25: h.M.perusKk(k, '3x25') };
@@ -14,7 +35,7 @@ export default defineGuide({
   tool: 'tanaan',
   toolProps: { verkko: 'elenia', sulake: 1 },
   related: ['siirtohinnat', 'siirto-tampere', 'huomenna', 'porssi-vai-kiintea', 'sahkovero'],
-  sources: ['elenia', 'veroTaulukko', 'evPostinumerot'],
+  sources: ['elenia', 'elenia2027', 'veroTaulukko', 'evPostinumerot'],
   fi: {
     slug: 'siirtohinta-elenia',
     nav: 'Elenia',
@@ -44,6 +65,7 @@ ${hintaTaulukko(h, v.t)}
 <h2>Vuosikustannus kolmella käyttäjällä</h2>
 ${vuosiTaulukko(h, v.t)}
 <p>Yösiirron ${h.c(v.a.energia.yo!)} yöhinta on selvästi yleissiirron ${h.c(v.y.energia.kaikki!)} alapuolella, mutta perusmaksu on 3 × 25 ampeerilla ${h.eur(v.a25)} yleissiirron ${h.eur(v.p25)} sijaan. Ero kuittautuu vasta, kun yöllä kulutetaan paljon, esimerkiksi varaavassa sähkölämmityksessä tai sähköauton yölatauksessa.</p>
+${alennusFi(h)}
 <h2>Pörssisähkö ja Elenian yösiirto yhdessä</h2>
 <p>Pörssisähkön halvimmat tunnit osuvat usein yöhön, ja yösiirrossa myös siirtomaksu on silloin halvempi. Kun molemmat yhdistyvät, yövartin kokonaishinta voi olla useita senttejä päivää halvempi, vaikka pörssihinta olisi tasainen. Laskuri näyttää tämän hyppäyksen kello 22 ja 7. ${h.a('huomenna', 'Huomisen hinnat')} kannattaa tarkistaa iltapäivällä, jos aikoo ajastaa suuren kulutuksen yöhön. Elenian alueella moni omakotitalo lämmittää sähköllä, joten oikea siirtotuote ja kulutuksen ajoitus vaikuttavat laskuun enemmän kuin pelkkä sähkösopimuksen vaihto. Vertaa Eleniaa muihin verkkoihin ${h.a('siirtohinnat', 'siirtohintojen vertailussa')}.</p>`;
     },
@@ -77,6 +99,7 @@ ${hintaTaulukko(h, v.t)}
 <h2>Annual cost for three users</h2>
 ${vuosiTaulukko(h, v.t)}
 <p>Night transfer’s night rate of ${h.c(v.a.energia.yo!)} is well below general transfer’s ${h.c(v.y.energia.kaikki!)}, but the 3 × 25 A basic fee is ${h.eur(v.a25)} instead of ${h.eur(v.p25)}. The gap only pays back with heavy night use, such as storage heating or overnight car charging.</p>
+${alennusEn(h)}
 <h2>Spot electricity and Elenia’s night transfer together</h2>
 <p>The cheapest spot hours often fall at night, and on night transfer the transfer fee is lower then too. Combined, a night quarter’s all-in price can be several cents below the day even if the exchange price is flat. The calculator shows the step at 22:00 and 07:00. Check ${h.a('huomenna', 'tomorrow’s prices')} in the afternoon if you plan to schedule a large load overnight.</p>`;
     },

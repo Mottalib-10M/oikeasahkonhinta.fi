@@ -14,7 +14,7 @@ export default defineGuide({
   tool: 'tanaan',
   toolProps: { verkko: 'ksoy', tuote: 1, sulake: 1 },
   related: ['siirtohinnat', 'sahkoauton-lataus', 'halvin-aika', 'siirto-jse', 'huomenna'],
-  sources: ['ksoy', 'veroTaulukko', 'evPostinumerot'],
+  sources: ['ksoy', 'ksoy2027', 'veroTaulukko', 'evPostinumerot'],
   fi: {
     slug: 'siirtohinta-kymenlaakson-sahkoverkko',
     nav: 'Kymenlaakson Sähköverkko',

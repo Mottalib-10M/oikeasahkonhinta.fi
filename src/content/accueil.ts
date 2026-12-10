@@ -36,7 +36,10 @@ const V = (h: Helpers) => {
   };
   const exK = esim(2000, 'helen', 'kt', 'yleis');
   const exL = esim(18000, 'elenia', '3x25', 'aika');
-  return { helen, caruna, elenia, jse, arvio, v12, prof, rank, verot, spotOsuus, huolto, pv: h.date(PAIVA), kolme, kk, exK, exL };
+  // Date de la dernière lecture des tarifs de réseau, et tarifs déjà publiés qui ne s'appliquent pas encore (jaksot).
+  const verkkoLuettu = M.VERKOT_KAIKKI.map((x) => x.haettu ?? '').sort().at(-1)!;
+  const tulevat = M.VERKOT_KAIKKI.flatMap((x) => (x.jaksot ?? []).filter((j) => j.alkaen > PAIVA).map((j) => ({ v: x, alkaen: j.alkaen })));
+  return { helen, caruna, elenia, jse, arvio, v12, prof, rank, verot, spotOsuus, huolto, pv: h.date(PAIVA), kolme, kk, exK, exL, verkkoLuettu, tulevat };
 };
 
 export const HOME: Record<'fi' | 'en', HomeText> = {
@@ -93,7 +96,7 @@ ${h.table(['Verkkoyhtiö', 'Yleissiirto', 'Perusmaksu, kerrostalo', 'Perusmaksu,
 <p>Sähkön hinnalla ei ole vuosihinnastoa, mutta sen osista osa on jo päätetty vuodelle 2027:</p>
 <ul>
 <li><strong>Sähkövero</strong> pysyy ${h.num(h.P.vero.sahkovero_I_c, 2)} senttinä kilowattitunnilta: ${h.src('veroMuutokset2027', 'Verohallinnon luettelo 1.1.2027 voimaan tulevista muutoksista')} ei koske sähköveroa, eikä ${h.src('vmBudjetti2027', 'vuoden 2027 talousarvioesitys')} muuta sitä. Eduskunta voi vielä muuttaa veroa talousarvion käsittelyssä.</li>
-<li><strong>Siirtomaksut</strong> vuodelle 2027 julkaisee kukin verkkoyhtiö omassa hinnastossaan, kun se muuttaa hintojaan. Laskuri päivittää verkon hinnat sitä mukaa kuin uudet hinnastot ilmestyvät.</li>
+<li><strong>Siirtomaksut</strong> vuodelle 2027 julkaisee kukin verkkoyhtiö omassa hinnastossaan, kun se muuttaa hintojaan. Laskurin siirtohinnat luetaan käsin kunkin yhtiön hinnastosta, ja tarkistusohjelma vertaa ne viikoittain tallennettuihin lähteisiin; viimeisin luenta ${h.date(v.verkkoLuettu)}.${v.tulevat.length ? ` Jo julkaistut uudet hinnat (${v.tulevat.map((x) => `${x.v.lyhyt} ${h.date(x.alkaen)}`).join(', ')}) laskuri ottaa käyttöön voimaantulopäivänä.` : ''}</li>
 <li><strong>Pörssihintaa</strong> ei julkaista etukäteen: kunkin päivän hinnat ratkeavat edellisenä päivänä sähköpörssin huutokaupassa, ja tämä sivu näyttää ne heti.</li>
 </ul>
 <p>Lue lisää ${h.a('sahkovero', 'sähkövero 2027 -osiosta')}. Ennustetta vuoden 2027 pörssihinnasta sivu ei esitä.</p>
@@ -180,7 +183,7 @@ ${h.table(['Operator', 'General transfer', 'Basic fee, flat', 'Basic fee, 3 × 2
 <p>There is no yearly price list for electricity, but some parts of the price are already set for 2027:</p>
 <ul>
 <li><strong>Electricity tax</strong> stays at ${h.num(h.P.vero.sahkovero_I_c, 2)} cents per kilowatt-hour: the ${h.src('veroMuutokset2027', 'Tax Administration’s list of excise changes from 1 January 2027')} does not include electricity, and the ${h.src('vmBudjetti2027', '2027 budget proposal')} leaves it unchanged. Parliament can still amend it while it debates the budget.</li>
-<li><strong>Transfer fees</strong> for 2027 are published by each network operator in its own price list when it changes its prices. The calculator updates each network as the new lists appear.</li>
+<li><strong>Transfer fees</strong> for 2027 are published by each network operator in its own price list when it changes its prices. The calculator’s transfer prices are read by hand from each operator’s price list, and a checking script compares them with the stored sources every week; last read ${h.date(v.verkkoLuettu)}.${v.tulevat.length ? ` New prices already published (${v.tulevat.map((x) => `${x.v.lyhyt} ${h.date(x.alkaen)}`).join(', ')}) take effect in the calculator on the day they apply.` : ''}</li>
 <li><strong>Spot prices</strong> are never published ahead: each day’s prices are set the day before in the exchange auction, and this page shows them at once.</li>
 </ul>
 <p>More in the ${h.a('sahkovero', 'electricity tax 2027 section')}. This page gives no forecast of the 2027 spot price.</p>

@@ -24,26 +24,38 @@ export interface Tuote {
   energia: { kaikki?: number; paiva?: number; yo?: number; talvipaiva?: number; muu?: number };
   teho?: { eurKwKk: number; fi: string; en: string };
   ajat?: Ajat;
-  /** « kt » : produit réservé aux logements collectifs (rivi-, pari- ou kerrostalo) selon le hinnasto. */
-  kohde?: 'kt';
+  /** « kt » : produit réservé aux logements collectifs (rivi-, pari- ou kerrostalo) ; « ok » : aux maisons (omakoti-, paritalo) selon le hinnasto. */
+  kohde?: 'kt' | 'ok';
 }
 export interface Asiakkaat { maara: number; vuosi: number; lahde: string; lainaus: string }
 export interface Verkko {
   id: string; nimi: string; lyhyt: string; alue: { fi: string; en: string }; voimassa: string | null; lahde: string; haettu?: string;
   ev: string[]; tuotteet: Tuote[]; asiakkaat?: Asiakkaat | null; huom?: { fi: string; en: string }; sivu?: string;
+  /** Tarifs déjà publiés pour une période à venir (ou temporaire) : remplacent `tuotteet` du `alkaen` au `paattyy` inclus. */
+  jaksot?: Jakso[];
 }
-/** Réseaux triés par nombre de clients publié (les plus grands d'abord), puis par nom. */
-export const VERKOT = [...(data.verkot as Verkko[])].sort((a, b) => (b.asiakkaat?.maara ?? 0) - (a.asiakkaat?.maara ?? 0) || a.lyhyt.localeCompare(b.lyhyt, 'fi'));
+export interface Jakso { alkaen: string; paattyy?: string; lahde: string; tuotteet: Tuote[]; huom?: { fi: string; en: string }; maaraaikainen?: boolean }
+/** Le réseau tel qu'il s'applique le jour `pvm` (AAAA-MM-JJ) : la période publiée qui couvre ce jour, sinon le tarif de base. */
+export function verkkoPaivalle(v: Verkko, pvm: string): Verkko {
+  const j = (v.jaksot ?? []).filter((x) => x.alkaen <= pvm && (!x.paattyy || pvm <= x.paattyy)).sort((a, b) => b.alkaen.localeCompare(a.alkaen))[0];
+  return j ? { ...v, tuotteet: j.tuotteet, voimassa: j.alkaen, lahde: j.lahde, huom: j.huom ?? v.huom } : v;
+}
+/** Réseaux triés par nombre de clients publié (les plus grands d'abord), puis par nom ; tarif de base, toutes périodes. */
+export const VERKOT_KAIKKI = [...(data.verkot as Verkko[])].sort((a, b) => (b.asiakkaat?.maara ?? 0) - (a.asiakkaat?.maara ?? 0) || a.lyhyt.localeCompare(b.lyhyt, 'fi'));
+/** Même liste, tarifs en vigueur aujourd'hui (date du build, puis date du navigateur). */
+export const VERKOT = VERKOT_KAIKKI.map((v) => verkkoPaivalle(v, hkiPvm(Date.now())));
 export const TARIFFI_HAETTU = data.retrieved_at;
 /** Une page propre est réservée aux réseaux d'au moins 30 000 clients publiés (asiakkaat) ; les autres sont dans les calculateurs et le comparatif. */
 export const SIVU_KYNNYS = 30_000;
 export const SULAKKEET: Sulake[] = ['kt', '3x25', '3x35'];
 export const verkko = (id: string) => VERKOT.find((v) => v.id === id);
+/** Réseau au tarif du jour `pvm` (ex. le calculateur « demain » du 31.12 prend déjà le tarif du 1.1). */
+export const verkkoPvm = (id: string, pvm: string) => { const v = VERKOT_KAIKKI.find((x) => x.id === id); return v && verkkoPaivalle(v, pvm); };
 /** Premier produit d'un type (pages réseau) ; les calculateurs choisissent par indice dans `tuotteet`. */
 export const tuote = (v: Verkko, t: Tyyppi) => v.tuotteet.find((x) => x.tyyppi === t);
 export const onTeho = (tu: Tuote) => !!tu.teho;
 /** Le produit est-il proposé pour ce logement / calibre ? (« kt » = logement collectif seulement.) */
-export const sopiiSulakkeelle = (tu: Tuote, s: Sulake) => !tu.kohde || (s === 'kt');
+export const sopiiSulakkeelle = (tu: Tuote, s: Sulake) => !tu.kohde || (tu.kohde === 'kt') === (s === 'kt');
 /** Produits proposés pour un calibre, dans l'ordre du hinnasto (tous si aucun ne convient). */
 export function tuotteetSulakkeelle(v: Verkko, s: Sulake): Tuote[] {
   const t = v.tuotteet.filter((tu) => sopiiSulakkeelle(tu, s));

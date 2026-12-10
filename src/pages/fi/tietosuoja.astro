@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, GA4_ID, sivuPvm, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { P } from '../../lib/engine/params';
 import { displayDate } from '../../lib/format';
@@ -26,6 +26,6 @@ const lang = 'fi';
     <p>Jos kirjoitat osoitteeseen <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, osoitettasi käytetään vain vastaamiseen, ja se poistetaan, kun asia on käsitelty, viimeistään kahdentoista kuukauden kuluttua.</p>
     <h2>Oikeutesi</h2>
     <p>Sinulla on oikeus saada pääsy tietoihisi, oikaista ja poistaa ne sekä vastustaa käsittelyä; kirjoita yllä olevaan osoitteeseen. Voit myös tehdä valituksen tietosuojavaltuutetun toimistolle tai julkaisijan sijaintimaan valvontaviranomaiselle ({LEGAL.supervisoryAuthority}).</p>
-    <p>Päivitetty {displayDate(LAST_UPDATED, 'fi-FI')}.</p>
+    <p>Päivitetty {displayDate(sivuPvm('privacy'), 'fi-FI')}.</p>
   </div>
 </PageLayout>

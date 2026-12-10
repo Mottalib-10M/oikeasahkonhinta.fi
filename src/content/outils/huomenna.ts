@@ -7,7 +7,7 @@ const V = (h: Helpers) => {
   const { M, S } = h;
   const pv = M.lisaaPaivia(S.tanaan, 1);
   const s = M.sarja(S, pv);
-  const tu = M.tuote(M.verkko('elenia')!, 'aika')!;
+  const tu = M.tuote(M.verkkoPvm('elenia', pv)!, 'aika')!;
   const q = M.vartit(s, tu, porssi);
   const st = M.tilasto(q.map((x) => x.yhteensa));
   const spot = M.tilasto(q.map((x) => x.spot));

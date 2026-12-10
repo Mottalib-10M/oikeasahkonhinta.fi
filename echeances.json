@@ -1,0 +1,5 @@
+[
+  {"page": "/fi/siirtohinta-elenia/", "chiffre": "Elenia, fin du tarif temporaire (retour aux prix normaux le 1.5.2027) : vérifier que le tarif normal du 1.5.2027 est bien celui du 1.12.2026", "source": "https://www.elenia.fi/asiointi-ja-palvelut/hinnastot/verkkopalvelutuotteet-ja-maksut", "relireLe": "2027-04-20"},
+  {"page": "/fi/sahkon-siirtohinnat/", "chiffre": "Tarifs 2027 des réseaux autres qu'Elenia, Oulu, Lahti, KSOY et Okun (Caruna, Helen, Tampere, JSE, PKS, Kuopio, Vantaa, Turku, Vaasa, Porvoo, Herrfors, Rovakaira, Savon Voima…) : relire chaque hinnasto, ajouter une période (jaksot) si un tarif 2027 est publié", "source": "tarif de chaque gestionnaire de réseau (src/data/verkot-2026.json, lahde)", "relireLe": "2027-01-02"},
+  {"page": "/fi/sahkovero/", "chiffre": "Taxe sur l'électricité 2027 (budget 2027 voté)", "source": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027", "relireLe": "2026-12-28"}
+]

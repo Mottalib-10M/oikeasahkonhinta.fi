@@ -58,15 +58,15 @@ export function articleSchema(o: { title: string; description: string; path: str
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${o.path}` } });
 }
 /** WebPage avec date de dernière revue et relecteur : signal E-E-A-T sur les guides. */
-export function webPageSchema(o: { name: string; description: string; path: string; lang: Locale }): string {
+export function webPageSchema(o: { name: string; description: string; path: string; lang: Locale; pvm?: string }): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: o.name, description: o.description, url: `${SITE_URL}${o.path}`,
-    inLanguage: inLang(o.lang), datePublished: LAST_UPDATED, dateModified: LAST_UPDATED, lastReviewed: LAST_UPDATED,
+    inLanguage: inLang(o.lang), datePublished: o.pvm ?? LAST_UPDATED, dateModified: o.pvm ?? LAST_UPDATED, lastReviewed: o.pvm ?? LAST_UPDATED,
     reviewedBy: authorNode(o.lang), publisher: publisherNode(o.lang), isPartOf: { '@type': 'WebSite', name: name(o.lang), url: SITE_URL } });
 }
 export function contactPageSchema(o: { name: string; description: string; path: string; lang: Locale }): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'ContactPage', name: o.name, description: o.description, url: `${SITE_URL}${o.path}`,
     inLanguage: inLang(o.lang), mainEntity: { ...publisherNode(o.lang), email: CONTACT_EMAIL, telephone: LEGAL.phone || undefined, knowsAbout: KNOWS_ABOUT[o.lang] } });
 }
-export function profilePageSchema(o: { path: string; lang: Locale }): string {
-  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE_URL}${o.path}`, inLanguage: inLang(o.lang), dateModified: LAST_UPDATED, mainEntity: authorNode(o.lang) });
+export function profilePageSchema(o: { path: string; lang: Locale; pvm?: string }): string {
+  return JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE_URL}${o.path}`, inLanguage: inLang(o.lang), dateModified: o.pvm ?? LAST_UPDATED, mainEntity: authorNode(o.lang) });
 }

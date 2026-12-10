@@ -9,7 +9,7 @@ import SelectField from '../ui/SelectField';
 import NumberField from '../ui/NumberField';
 import Toggle from '../ui/Toggle';
 import { SPOT } from '../../lib/spot-data';
-import { VERKOT, omaTuote, perusKk, tuotteetSulakkeelle, type Tuote, type Sulake, type Tyyppi } from '../../lib/engine/verkot';
+import { VERKOT, verkkoPvm, omaTuote, perusKk, tuotteetSulakkeelle, type Tuote, type Sulake, type Tyyppi } from '../../lib/engine/verkot';
 import { hkiPvm, lisaaPaivia } from '../../lib/engine/aika';
 import { sarja, type SpotData, type Sarja } from '../../lib/engine/spot';
 import { formatNumber, displayDate } from '../../lib/format';
@@ -44,9 +44,10 @@ export function useSpot() {
 
 export interface Val { verkko: number; tuote: number; sulake: number; sop: number; marg: number; kiint: number; perusM: number; omaC: number; omaKk: number; teho: number }
 /** Produit de transport choisi parmi ceux proposés pour le calibre (ou saisi pour « autre réseau »). */
-export function valittuTuote(v: Val): { tuote: Tuote; tuotteet: Tuote[] } {
+export function valittuTuote(v: Val, pvm?: string): { tuote: Tuote; tuotteet: Tuote[] } {
   if (v.verkko >= MUU) { const t = omaTuote(v.omaC, v.omaKk); return { tuote: t, tuotteet: [t] }; }
-  const vk = VERKOT[v.verkko] ?? VERKOT[0];
+  const vk0 = VERKOT[v.verkko] ?? VERKOT[0];
+  const vk = (pvm && verkkoPvm(vk0.id, pvm)) || vk0;
   const tuotteet = tuotteetSulakkeelle(vk, SULAKKEET[v.sulake] ?? 'kt');
   return { tuote: tuotteet[Math.min(v.tuote, tuotteet.length - 1)], tuotteet };
 }
