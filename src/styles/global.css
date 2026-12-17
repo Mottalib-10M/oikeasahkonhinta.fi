@@ -25,7 +25,7 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
 
 /* Rythme vertical (RECETTE §10.3) : le contenu ne touche jamais le calculateur. */
 .rechner { margin-bottom: 3rem; }
-.prose .overflow-x-auto { margin-top: 1.75em; margin-bottom: 1.75em; } .prose .overflow-x-auto > table { margin-top: 0; margin-bottom: 0; }
+.prose .overflow-x-auto { margin-top: 1.75em; margin-bottom: 1.75em; } .prose .overflow-x-auto > table { margin-top: 0; margin-bottom: 0; } .prose p + .overflow-x-auto { margin-top: 1.25em; } /* tableau après un paragraphe : la légende est au-dessus, l'écart reste sous 48 px (check-layout) */
 
 /* Tableaux sur mobile (audit du 2026-10-28 : 85 sites sur 202 avaient un tableau plus large que
    l'écran, colonnes coupées sans indice) : tout tableau du contenu défile dans sa propre largeur.
