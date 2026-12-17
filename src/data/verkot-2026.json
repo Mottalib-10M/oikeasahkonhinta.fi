@@ -411,14 +411,14 @@
    "asiakkaat": {
     "maara": 180000,
     "vuosi": 2025,
-    "lahde": "https://www.tampereensahkoverkko.fi/tutustu-meihin/tampereen-sahkoverkko-oy/",
-    "lainaus": "Palvelemme lähes 160 000 sähkönsiirron asiakasta noin 180 000 käyttöpaikalla Tampereen seudulla."
+    "lahde": "https://www.tampereenenergia.fi/sahko/",
+    "lainaus": "Palvelemme kaikkia Tampereen yli 260 000 asukasta ja verkossamme on noin 180 000 käyttöpaikkaa."
    },
    "sivu": "siirto-tampere"
   },
   {
    "id": "oulu",
-   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.oulunenergia.fi/globalassets/tiedostot/sahkoverkot---oulu/oes_verkkopalveluhinnasto_01012027_alkaen.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissähkö", "energia": {"kaikki": 3.31}, "perus": {"kt": 6.69, "3x25": 7.83, "3x35": 7.83}}, {"tyyppi": "aika", "nimi": "Aikasähkö", "energia": {"paiva": 2.8, "yo": 1.71}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/", "lainaus": "siirrolla on kaksi hintaa: päiväenergia klo 7-22 ja edullisempi yöenergia klo 22-7"}, "perus": {"3x25": 22.77, "3x35": 29.12}}, {"tyyppi": "kausi", "nimi": "Kausisähkö", "energia": {"talvipaiva": 3.04, "muu": 2.03}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": "muu", "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/", "lainaus": "talviarkipäivä 1.11.-31.3. klo 7-22 arkipäivisin mukaan luettuna lauantait ja aattopäivät"}, "perus": {"3x25": 29.12, "3x35": 39.73}}]}],
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.oulunenergia.fi/globalassets/tiedostot/sahkoverkot---oulu/oes_verkkopalveluhinnasto_01012027_alkaen.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissähkö", "energia": {"kaikki": 3.31}, "perus": {"kt": 6.69, "3x25": 7.83, "3x35": 7.83}}, {"tyyppi": "aika", "nimi": "Aikasähkö", "energia": {"paiva": 2.8, "yo": 1.71}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-oulu/verkkopalveluhinnasto/", "lainaus": "Aikasiirrossa on kaksi siirtomaksua: päiväsiirto klo 7–22 ja edullisempi yösiirto klo 22–7"}, "perus": {"3x25": 22.77, "3x35": 29.12}}, {"tyyppi": "kausi", "nimi": "Kausisähkö", "energia": {"talvipaiva": 3.04, "muu": 2.03}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": "muu", "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-oulu/verkkopalveluhinnasto/", "lainaus": "Talviarkipäivä: 1.11.–31.3. arkipäivisin klo 7–22, lauantait ja aattopäivät mukaan lukien"}, "perus": {"3x25": 29.12, "3x35": 39.73}}]}],
    "nimi": "Oulun Energia Sähköverkko Oy",
    "lyhyt": "Oulun Energia",
    "alue": {
@@ -426,7 +426,7 @@
     "en": "Oulu"
    },
    "voimassa": "2026-01-01",
-   "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/",
+   "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-oulu/verkkopalveluhinnasto/",
    "ev": [
     "Oulun Energia Sähköverkko Oy",
     "Oulun Energia Siirto ja Jakelu Oy"
@@ -462,8 +462,8 @@
       ],
       "paivat": "kaikki",
       "pyhat": null,
-      "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/",
-      "lainaus": "siirrolla on kaksi hintaa: päiväenergia klo 7-22 ja edullisempi yöenergia klo 22-7"
+      "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-oulu/verkkopalveluhinnasto/",
+      "lainaus": "Aikasiirrossa on kaksi siirtomaksua: päiväsiirto klo 7–22 ja edullisempi yösiirto klo 22–7"
      }
     },
     {
@@ -491,12 +491,12 @@
        22
       ],
       "pyhat": "muu",
-      "lahde": "https://www.oulunenergia.fi/sahkoverkko/tuotteet-ja-hinnastot/verkkopalveluhinnasto/",
-      "lainaus": "talviarkipäivä 1.11.-31.3. klo 7-22 arkipäivisin mukaan luettuna lauantait ja aattopäivät"
+      "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-oulu/verkkopalveluhinnasto/",
+      "lainaus": "Talviarkipäivä: 1.11.–31.3. arkipäivisin klo 7–22, lauantait ja aattopäivät mukaan lukien"
      }
     }
    ],
-   "haettu": "2026-12-11",
+   "haettu": "2026-12-17",
    "huom": {
     "fi": "Aika- ja kausisähkön aikajaot on julkaistu Oulun Energian verkkopalveluhinnastosivulla. Kausisähkön talviarkipäivä koskee arkipäiviä ja lauantaita, joten arkipyhät lasketaan muuksi ajaksi.",
     "en": "The time bands of the time-of-day and seasonal products are published on Oulun Energia’s price list page. The seasonal winter-weekday rate covers working days and Saturdays, so public holidays count as other time."
@@ -4938,8 +4938,8 @@
     "en": "Kemi"
    },
    "voimassa": "2026-04-01",
-   "lahde": "https://www.kenve.fi/wp-content/uploads/2026/03/Sahkon-verkkopalveluhinnasto-01042026.pdf",
-   "haettu": "2026-10-16",
+   "lahde": "https://www.oulunenergia.fi/sahkoverkko/hinnastot-kemi/verkkopalveluhinnasto/",
+   "haettu": "2026-12-17",
    "ev": [
     "Kemin Energia ja Vesi Oy"
    ],
@@ -4987,7 +4987,7 @@
       ],
       "paivat": "kaikki",
       "pyhat": null,
-      "lainaus": "Päiväsiirto mitataan klo 7–22"
+      "lainaus": "Aikasiirrossa on kaksi siirtomaksua: päiväsiirto klo 7–22 ja edullisempi yösiirto klo 22–7"
      }
     },
     {
@@ -5015,7 +5015,7 @@
        22
       ],
       "pyhat": null,
-      "lainaus": "talviarkipäiväsiirto mitataan 1.11.–31.3. välisenä aikana maanantaista lauantaihin klo 7–22"
+      "lainaus": "Talviarkipäivä: 1.11.–31.3. maanantaista lauantaihin klo 7–22"
      }
     }
    ],
@@ -5799,7 +5799,7 @@
    "asiakkaat": {
     "maara": 5292,
     "vuosi": 2024,
-    "lahde": "https://outokummunenergia.fi/wp-content/uploads/2026/02/Jakeluverkon-kehittamissuunnitelma_Okun-energia_20250103.pdf",
+    "lahde": "https://web.archive.org/web/20260720131621/https://outokummunenergia.fi/wp-content/uploads/2026/02/Jakeluverkon-kehittamissuunnitelma_Okun-energia_20250103.pdf",
     "lainaus": "b. Käyttöpaikkojen määrä: 5 292"
    },
    "tuotteet": [
