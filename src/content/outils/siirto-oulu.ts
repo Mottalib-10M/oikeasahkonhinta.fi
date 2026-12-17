@@ -45,6 +45,7 @@ export default defineGuide({
     body: (h) => {
       const v = V(h);
       return `<h2>Oulun Energian siirtotuotteet</h2>
+<p>Oulun Energian hinnastossa tuotteiden nimet ovat Yleissiirto, Aikasiirto ja Kausisiirto. Tällä sivulla ne ovat yleis-, aika- ja kausisähkö, kuten muidenkin verkkojen sivuilla.</p>
 ${hintaTaulukko(h, v.t)}
 <p>${v.uusi ? 'Perusmaksut ovat Oulun Energian hinnaston kuukausimaksuja.' : 'Laskurin perusmaksut on muunnettu Oulun Energian vuosimaksuista kuukausimaksuiksi jakamalla kahdellatoista.'} Yleissähkössä kaikki 3 × 25–63 ampeerin liittymät ovat samassa ryhmässä, joten suurempi pääsulake ei nosta hintaa. Aika- ja kausisähkössä perusmaksu kasvaa sulakkeen mukaan. Aikajaot on julkaistu yhtiön ${h.src('oulu', 'verkkopalveluhinnastossa')} ja tuotesivulla.</p>
 <h2>Vuosikustannus kolmella käyttäjällä</h2>
@@ -78,6 +79,7 @@ ${vuosiTaulukko(h, v.t)}
     body: (h) => {
       const v = V(h);
       return `<h2>Oulun Energia’s transfer products</h2>
+<p>Oulun Energia’s price list names the products Yleissiirto, Aikasiirto and Kausisiirto. This page calls them general, time-of-day and seasonal transfer, as on the other networks’ pages.</p>
 ${hintaTaulukko(h, v.t)}
 <p>${v.uusi ? 'The basic fees are Oulun Energia’s monthly fees.' : 'The calculator’s basic fees are Oulun Energia’s annual fees divided by twelve.'} On general transfer all 3 × 25–63 A connections are one group, so a larger main fuse does not raise the price. On the time-of-day and seasonal products the basic fee rises with the fuse. The time bands are published in the company’s ${h.src('oulu', 'price list')} and product page.</p>
 <h2>Annual cost for three users</h2>
