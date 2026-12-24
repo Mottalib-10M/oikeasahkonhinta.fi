@@ -26,6 +26,8 @@ export interface Tuote {
   ajat?: Ajat;
   /** « kt » : produit réservé aux logements collectifs (rivi-, pari- ou kerrostalo) ; « ok » : aux maisons (omakoti-, paritalo) selon le hinnasto. */
   kohde?: 'kt' | 'ok';
+  /** Source propre au produit, quand le gestionnaire publie un PDF par produit (sinon celle du réseau ou de la période). */
+  lahde?: string;
 }
 export interface Asiakkaat { maara: number; vuosi: number; lahde: string; lainaus: string }
 export interface Verkko {

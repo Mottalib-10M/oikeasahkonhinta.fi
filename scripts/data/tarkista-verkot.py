@@ -107,6 +107,9 @@ def main():
             nflat = norm(txt)
             if len(flat) < 200: miss.append(f'source illisible ou vide : {lahde}')
             for t in tuotteet:
+                if t.get('lahde'):  # produit publié dans un PDF à part (ex. Naantali : un PDF par produit)
+                    txt = text_of(t['lahde']); flat = re.sub(r'\s+', ' ', txt).replace(' ', ' '); nflat = norm(txt)
+                    if len(flat) < 200: miss.append(f"source illisible ou vide : {t['lahde']}")
                 vals = list((t.get('perus') or {}).values()) + list((t.get('perusVuosi') or {}).values()) + list(t['energia'].values())
                 if t.get('teho'): vals.append(t['teho']['eurKwKk'])
                 for x in vals:

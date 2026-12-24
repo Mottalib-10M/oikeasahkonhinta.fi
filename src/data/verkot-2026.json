@@ -1554,6 +1554,7 @@
   },
   {
    "id": "lappeenranta",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.lappeenrannanenergia.fi/asiointi/hinnastot-ja-ehdot/", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 8.76, "1x25": 8.76, "3x25": 11.43, "3x35": 18.32}, "energia": {"kaikki": 4.56}}, {"tyyppi": "aika", "nimi": "Aikasiirto", "perus": {"3x25": 28.33, "3x35": 33.36}, "energia": {"paiva": 3.77, "yo": 2.43}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "lainaus": "Päiväaika on klo 07–22 välinen aika."}}, {"tyyppi": "kausi", "nimi": "Kausisiirto", "perus": {"3x25": 28.33, "3x35": 33.36}, "energia": {"talvipaiva": 5.51, "muu": 2.59}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lahde": "https://www.lappeenrannanenergia.fi/sahko/sahkon-verkkopalvelu/", "lainaus": "Talviarkihinta voimassa marras–maaliskuussa maanantaista lauantaihin klo 7.00–22.00"}}]}],
    "nimi": "Lappeenrannan Energiaverkot Oy",
    "lyhyt": "Lappeenrannan Energia",
    "alue": {
@@ -1562,7 +1563,7 @@
    },
    "voimassa": "2025-11-01",
    "lahde": "https://www.lappeenrannanenergia.fi/asiointi/hinnastot-ja-ehdot/",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "Lappeenrannan Energiaverkot Oy"
    ],
@@ -1992,6 +1993,7 @@
   },
   {
    "id": "ksat",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://ksat.fi/wp-content/uploads/2026/11/Sahkon-verkkopalveluhinnasto-1.1.2027.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 16.74, "1x25": 16.74, "3x25": 22.18, "3x35": 40.19}, "energia": {"kaikki": 5.37}}, {"tyyppi": "aika", "nimi": "Aikasiirto", "perus": {"3x25": 42.65, "3x35": 67.68}, "energia": {"paiva": 6.6, "yo": 3.27}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "pyhat": null, "lainaus": "päivä klo 07–22 ja yö klo 22–07"}}, {"tyyppi": "kausi", "nimi": "Kausisiirto", "perus": {"3x25": 42.65, "3x35": 67.68}, "energia": {"talvipaiva": 6.6, "muu": 3.27}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "talviarkipäivä 1.11.–31.3. ma-la klo 7–22"}}]}],
    "nimi": "Koillis-Satakunnan Sähkö Oy",
    "lyhyt": "KSAT",
    "alue": {
@@ -2000,7 +2002,7 @@
    },
    "voimassa": "2026-01-01",
    "lahde": "https://ksat.fi/wp-content/uploads/2026/04/Verkkopalveluhinnasto.pdf",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "Koillis-Satakunnan Sähkö Oy"
    ],
@@ -3359,6 +3361,7 @@
   },
   {
    "id": "parikkalan-valo",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://parikkalanvalo.fi/wp-content/uploads/2026/12/ParikkalanValo_siirtohinnasto_1.1.2027-2.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 27.0, "1x25": 45.0, "3x25": 45.0, "3x35": 80.0}, "energia": {"kaikki": 3.44}}, {"tyyppi": "aika", "nimi": "Aikasiirto", "perus": {"3x25": 99.0, "3x35": 173.0}, "energia": {"paiva": 3.44, "yo": 2.02}, "ajat": {"tunnit": [6, 22], "paivat": "kaikki", "lainaus": "Siirtomaksu: klo 6-22:"}}, {"tyyppi": "kausi", "nimi": "Kausisiirto", "perus": {"3x25": 99.0, "3x35": 173.0}, "energia": {"talvipaiva": 3.95, "muu": 2.02}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "kaikki", "tunnit": [6, 22], "pyhat": null, "lainaus": "1.11.-31.3. klo 6-22"}}], "huom": {"fi": "Kerrostalohinta (27,00 €/kk) koskee yksivaiheisia kerrostaloasuntoja taloissa, joissa on vähintään kolme asuntoa.", "en": "The apartment price (€27.00/month) applies to single-phase flats in buildings with at least three dwellings."}}],
    "nimi": "Parikkalan Valo Oy",
    "lyhyt": "Parikkalan Valo",
    "alue": {
@@ -3367,7 +3370,7 @@
    },
    "voimassa": "2026-01-01",
    "lahde": "https://parikkalanvalo.fi/wp-content/uploads/2025/12/ParikkalanValo_siirtohinnasto_1.1.2026.pdf",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "Parikkalan Valo Oy"
    ],
@@ -3741,6 +3744,7 @@
   },
   {
    "id": "alva-sahkoverkko",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://www.alva.fi/wp-content/uploads/2026/11/alva-sahkoverkko-sahkon-verkkopalveluhinnasto-01-2027.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 7.45, "1x25": 7.45, "3x25": 12.95, "3x35": 23.1}, "energia": {"kaikki": 2.41}}, {"tyyppi": "yleis", "nimi": "Yleissiirto 5", "perus": {"kt": 4.3, "1x25": 4.3, "3x25": 6.4}, "energia": {"kaikki": 2.41}}, {"tyyppi": "kausi", "nimi": "Kausisiirto", "perus": {"3x25": 12.95, "3x35": 23.1}, "energia": {"talvipaiva": 3.36, "muu": 2.03}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "Talviarkipäivä on 1.11.-31.3. ma-la klo 7-22"}}]}],
    "nimi": "Alva Sähköverkko Oy",
    "lyhyt": "Alva Sähköverkko",
    "alue": {
@@ -3749,7 +3753,7 @@
    },
    "voimassa": "2026-04-01",
    "lahde": "https://www.alva.fi/sahkoverkko/tuotteet-palvelut-hinnastot/hinnastot-ja-sopimusehdot/verkkopalveluhinnastot/",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "JE-Siirto Oy"
    ],
@@ -4045,6 +4049,7 @@
   },
   {
    "id": "ese-verkko",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://ese.fi/shared/files/Hinnastot/2027/Verkkopalvelumaksut%201.1.2027%20alkaen-saavutettava.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yksiaikasähkö", "perus": {"kt": 8.35, "1x25": 8.35, "3x25": 10.6, "3x35": 10.6}, "energia": {"kaikki": 4.13}}, {"tyyppi": "aika", "nimi": "Yösähkö", "perus": {"3x25": 19.58, "3x35": 28.57}, "energia": {"paiva": 5.18, "yo": 1.61}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "lainaus": "Päivä klo 7-22"}}, {"tyyppi": "kausi", "nimi": "Kausisähkö", "perus": {"3x25": 19.58, "3x35": 28.57}, "energia": {"talvipaiva": 6.08, "muu": 1.76}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "Talviarkipäivä 1.11. - 31.3. ma-la klo 7-22"}}]}],
    "nimi": "ESE-Verkko Oy",
    "lyhyt": "ESE-Verkko",
    "alue": {
@@ -4053,7 +4058,7 @@
    },
    "voimassa": "2026-04-01",
    "lahde": "https://ese.fi/shared/files/Hinnastot/2026/Verkkopalvelumaksut%201.4.2026%20alkaen.pdf",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "ESE-Verkko Oy"
    ],
@@ -5721,6 +5726,7 @@
   },
   {
    "id": "naantali",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://naantalinenergia.fi/wp-content/uploads/2026/11/Yleissahkon-siirtohinnasto-1.1.2027-alkaen.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissähkö", "perus": {"1x25": 8.1, "3x25": 12.96, "3x35": 17.32}, "energia": {"kaikki": 4.55}}, {"tyyppi": "kausi", "nimi": "Kausisähkö", "perus": {"3x25": 24.75, "3x35": 33.83}, "energia": {"talvipaiva": 5.57, "muu": 2.11}, "ajat": {"tunnit": [7, 22], "paivat": "ma-la", "pyhat": null, "lainaus": "Talviarkipäivä on talvikaudella arkipäivisin (maanantai-lauantai) klo 7.00 - 22.00.", "kuukaudet": [11, 12, 1, 2, 3]}, "lahde": "https://naantalinenergia.fi/wp-content/uploads/2026/11/Kausisahkon-siirtohinnasto-1.1.2027-alkaen.pdf"}]}],
    "nimi": "Naantalin Energia Oy",
    "lyhyt": "Naantalin Energia",
    "alue": {
@@ -5729,7 +5735,7 @@
    },
    "voimassa": "2025-07-01",
    "lahde": "https://naantalinenergia.fi/hinnastot-ja-sopimusehdot/verkkopalveluhinnasto/",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-24",
    "ev": [
     "Naantalin Energia Oy"
    ],

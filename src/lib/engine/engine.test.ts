@@ -159,6 +159,15 @@ describe('périodes de tarif (jaksot)', () => {
     expect(M.tuote(M.verkkoPaivalle(e, '2027-05-01'), 'yleis')!.energia.kaikki).toBe(5.89);
     expect(M.verkkoPaivalle(e, '2027-01-01').voimassa).toBe('2027-01-01');
   });
+  it('tarifs du 1.1.2027 lus le 2026-12-24 : inchangés avant, appliqués à la date', () => {
+    const y = (id: string, pvm: string) => M.tuote(M.verkkoPaivalle(pohja(id)!, pvm), 'yleis')!;
+    // [réseau, siirtomaksu yleis 2026, 2027, perusmaksu 3x25 2027] : valeurs des hinnastot officiels
+    for (const [id, e26, e27, p27] of [['alva-sahkoverkko', 2.26, 2.41, 12.95], ['lappeenranta', 4.47, 4.56, 11.43], ['naantali', 4.42, 4.55, 12.96], ['ksat', 5.12, 5.37, 22.18], ['parikkalan-valo', 3.44, 3.44, 45], ['ese-verkko', 3.86, 4.13, 10.6]] as const) {
+      expect(y(id, '2026-12-31').energia.kaikki).toBe(e26);
+      expect(y(id, '2027-01-01').energia.kaikki).toBe(e27);
+      expect(M.perusKk(y(id, '2027-01-01'), '3x25')).toBe(p27);
+    }
+  });
   it('Lahti 2027 : produits sans tehomaksu pour les maisons (kohde ok)', () => {
     const l = M.verkkoPaivalle(pohja('lahti')!, '2027-01-01');
     expect(M.tuotteetSulakkeelle(l, '3x25').map((t) => t.nimi)).toEqual(['Yleissiirto omakotitalo', 'Yösiirto omakotitalo', 'Yleissiirto teho', 'Yösiirto teho']);
