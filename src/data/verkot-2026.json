@@ -2971,6 +2971,7 @@
   },
   {
    "id": "nivos",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://nivos.fi/sahko/tuotteet-ja-palvelut/verkkopalvelutuotteet-ja-hinnastot/sahkoverkon-verkkopalveluhinnasto-yleistuotteet/", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleissiirto", "perus": {"kt": 10.52, "1x25": 10.52, "3x25": 19.03, "3x35": 33.82}, "energia": {"kaikki": 4.68}}, {"tyyppi": "aika", "nimi": "Aikasiirto", "perus": {"3x25": 27.8, "3x35": 47.09}, "energia": {"paiva": 4.68, "yo": 3.06}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "lainaus": "päivä 1.1.-31.12. ma-su klo 07-22"}}, {"tyyppi": "kausi", "nimi": "Kausisiirto", "perus": {"3x25": 27.8, "3x35": 47.09}, "energia": {"talvipaiva": 5.9, "muu": 2.92}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "ma-la", "tunnit": [7, 22], "pyhat": null, "lainaus": "talviarkipäivä 1.11.-31.3. ma-la klo 07-22"}}]}],
    "nimi": "Nivos Energia Oy",
    "lyhyt": "Nivos",
    "alue": {
@@ -2979,7 +2980,7 @@
    },
    "voimassa": "2026-01-01",
    "lahde": "https://nivos.fi/sahko/tuotteet-ja-palvelut/verkkopalvelutuotteet-ja-hinnastot/sahkoverkon-verkkopalveluhinnasto-yleistuotteet/",
-   "haettu": "2026-10-16",
+   "haettu": "2026-12-31",
    "ev": [
     "Nivos Energia Oy"
    ],
@@ -3967,6 +3968,7 @@
   },
   {
    "id": "lehtimaen-sahko",
+   "jaksot": [{"alkaen": "2027-01-01", "lahde": "https://cdn.sanity.io/files/ceuqy59g/production/3c731d99ac2a21c654cd6d93fb1157378e9c7fbf.pdf", "tuotteet": [{"tyyppi": "yleis", "nimi": "Yleistariffi", "perus": {"kt": 15.75, "3x25": 19.85, "3x35": 34.65}, "energia": {"kaikki": 5.55}}, {"tyyppi": "aika", "nimi": "Aikatariffi", "perus": {"3x25": 36.75, "3x35": 55.65}, "energia": {"paiva": 4.8, "yo": 3.25}, "ajat": {"tunnit": [7, 22], "paivat": "kaikki", "lainaus": "Päiväaika on ajalla 07 -22"}}, {"tyyppi": "kausi", "nimi": "Aikatariffi (kausi)", "perus": {"3x25": 36.75, "3x35": 55.65}, "energia": {"talvipaiva": 6.2, "muu": 3.25}, "ajat": {"kuukaudet": [11, 12, 1, 2, 3], "paivat": "kaikki", "tunnit": [7, 22], "pyhat": null, "lainaus": "Talvipäivä on 1.11.–31.3. 15 tuntia/vrk ajalla 07–22"}}], "huom": {"fi": "Yleistariffin pienin sulake on 1×35 A (15,75 €/kk). Aikatariffin energiamaksun voi vaihtoehtoisesti valita talvipäivä/muu aika -jaolla samalla perusmaksulla.", "en": "The smallest general-tariff fuse is 1×35 A (€15.75/month). The time tariff can alternatively be billed winter-day/other time with the same basic fee."}}],
    "nimi": "Lehtimäen Sähkö Oy",
    "lyhyt": "Lehtimäen Sähkö",
    "alue": {
@@ -3974,8 +3976,8 @@
     "en": "Lehtimäki (Alajärvi)"
    },
    "voimassa": "2026-04-01",
-   "lahde": "https://www.lehtimaensahko.fi/wp-content/uploads/2026/09/Verkkopalveluhinnasto-1.4.2026-4.pdf",
-   "haettu": "2026-10-16",
+   "lahde": "https://cdn.sanity.io/files/ceuqy59g/production/37f9be3bf6a3a826477a24e36beed4e5f98d20b8.pdf",
+   "haettu": "2026-12-31",
    "ev": [
     "Lehtimäen Sähkö Oy"
    ],

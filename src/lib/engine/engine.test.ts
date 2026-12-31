@@ -162,7 +162,7 @@ describe('périodes de tarif (jaksot)', () => {
   it('tarifs du 1.1.2027 lus le 2026-12-24 : inchangés avant, appliqués à la date', () => {
     const y = (id: string, pvm: string) => M.tuote(M.verkkoPaivalle(pohja(id)!, pvm), 'yleis')!;
     // [réseau, siirtomaksu yleis 2026, 2027, perusmaksu 3x25 2027] : valeurs des hinnastot officiels
-    for (const [id, e26, e27, p27] of [['alva-sahkoverkko', 2.26, 2.41, 12.95], ['lappeenranta', 4.47, 4.56, 11.43], ['naantali', 4.42, 4.55, 12.96], ['ksat', 5.12, 5.37, 22.18], ['parikkalan-valo', 3.44, 3.44, 45], ['ese-verkko', 3.86, 4.13, 10.6]] as const) {
+    for (const [id, e26, e27, p27] of [['alva-sahkoverkko', 2.26, 2.41, 12.95], ['lappeenranta', 4.47, 4.56, 11.43], ['naantali', 4.42, 4.55, 12.96], ['ksat', 5.12, 5.37, 22.18], ['parikkalan-valo', 3.44, 3.44, 45], ['ese-verkko', 3.86, 4.13, 10.6], ['lehtimaen-sahko', 5.3, 5.55, 19.85], ['nivos', 4.99, 4.68, 19.03]] as const) {
       expect(y(id, '2026-12-31').energia.kaikki).toBe(e26);
       expect(y(id, '2027-01-01').energia.kaikki).toBe(e27);
       expect(M.perusKk(y(id, '2027-01-01'), '3x25')).toBe(p27);

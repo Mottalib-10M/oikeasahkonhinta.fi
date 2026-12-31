@@ -14,7 +14,7 @@
   "aiempi_huoltovarmuus_c": 0.013,
   "aiempi_voimassa": "2026-03-31",
   "datakeskukset_I_alkaen": "2026-07-01",
-  "tarkistettu_2027": "2026-12-24"
+  "tarkistettu_2027": "2026-12-31"
  },
  "markkina": {
   "vartti_alkaen": "2025-10-01",
@@ -290,8 +290,8 @@
   "veroMuutokset2027": {
    "url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
    "label": {
-    "fi": "Verohallinto: valmisteverotuksen muutoksia 1.1.2027 (päivitetty 1.12.2026)",
-    "en": "Finnish Tax Administration: excise tax changes from 1 January 2027 (updated 1 December 2026)"
+    "fi": "Verohallinto: valmisteverotuksen muutoksia 1.1.2027 (päivitetty 29.12.2026)",
+    "en": "Finnish Tax Administration: excise tax changes from 1 January 2027 (updated 29 December 2026)"
    }
   },
   "vmBudjetti2027": {
